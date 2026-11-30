@@ -2640,22 +2640,9 @@
         // ========== ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ==========
         // ============================================================
 
-        let products = loadData('mobilmash_products', defaultProducts);
-        defaultProducts.forEach(dp => { if (!products.some(p => p.id === dp.id)) products.push(dp); });
-        products.forEach(p => {
-            const dp = defaultProducts.find(d => d.id === p.id);
-            if (!dp) return;
-            if (dp.icon) p.icon = dp.icon;
-            if (dp.features && !p.features) p.features = dp.features;
-            if (dp.description && !p.description) p.description = dp.description;
-        });
-        products = products.filter(p => ![1,2,3,4,5,6,7,8,9,10,11,12,101,103,104,106].includes(p.id));
-        products = products.filter(p => p.name !== 'прррпппп' && p.category !== 'дизель');
-        localStorage.setItem('mobilmash_products', JSON.stringify(products));
-        let events = loadData('mobilmash_events', defaultEvents);
-        events = events.filter(e => ![1,2,3,4,5].includes(e.id));
-        defaultEvents.forEach(de => { if (!events.some(e => e.id === de.id)) events.push(de); });
-        let logoData = loadString('mobilmash_logo', '');
+        let products = defaultProducts.map(p => Object.assign({}, p));
+        let events = defaultEvents.map(e => Object.assign({}, e));
+        let logoData = '';
         let cart = [];
         let favorites = JSON.parse(localStorage.getItem('mobilmash_favorites') || '[]');
         let compareList = JSON.parse(localStorage.getItem('mobilmash_compare') || '[]');
@@ -3254,45 +3241,6 @@
         // ============================================================
         // ========== АВТО-ОБНОВЛЕНИЕ ==========
         // ============================================================
-
-        function checkForUpdates() {
-            const savedProducts = localStorage.getItem('mobilmash_products');
-            const savedEvents = localStorage.getItem('mobilmash_events');
-            const savedLogo = localStorage.getItem('mobilmash_logo');
-
-            let needUpdate = false;
-
-            if (savedProducts) {
-                try {
-                    const parsed = JSON.parse(savedProducts);
-                    if (JSON.stringify(parsed) !== JSON.stringify(products)) {
-                        products = parsed;
-                        needUpdate = true;
-                    }
-                } catch (e) {}
-            }
-
-            if (savedEvents) {
-                try {
-                    const parsed = JSON.parse(savedEvents);
-                    if (JSON.stringify(parsed) !== JSON.stringify(events)) {
-                        events = parsed;
-                        needUpdate = true;
-                    }
-                } catch (e) {}
-            }
-
-            if (savedLogo !== null && savedLogo !== logoData) {
-                logoData = savedLogo;
-                loadLogo();
-                needUpdate = true;
-            }
-
-            if (needUpdate) {
-                renderCatalog();
-                renderEvents();
-            }
-        }
 
         // ============================================================
         // ========== ИНИЦИАЛИЗАЦИЯ ==========
