@@ -2122,6 +2122,10 @@
                             <input type="email" id="userEmail" placeholder="Ваш email" required>
                             <div class="error-message">Введите корректный email</div>
                         </div>
+                        <div class="form-group" id="msgGroup" style="flex: 0 0 100%;">
+                            <textarea id="userMsg" rows="3" placeholder="Ваш запрос — напишите, что хотели бы уточнить" required></textarea>
+                            <div class="error-message">Пожалуйста, напишите ваш запрос</div>
+                        </div>
                     </div>
                     <button type="submit" class="btn btn-submit" id="submitFormBtn"><i class="fas fa-paper-plane"></i> Отправить</button>
                 </form>
@@ -3396,7 +3400,8 @@
                 const name = document.getElementById('userName').value.trim();
                 const phone = document.getElementById('userPhone').value.trim();
                 const email = document.getElementById('userEmail').value.trim();
-                ['nameGroup', 'phoneGroup', 'emailGroup'].forEach(id => document.getElementById(id).classList.remove('error'));
+                const msg = document.getElementById('userMsg').value.trim();
+                ['nameGroup', 'phoneGroup', 'emailGroup', 'msgGroup'].forEach(id => document.getElementById(id).classList.remove('error'));
                 let isValid = true;
                 if (!name) { document.getElementById('nameGroup').classList.add('error');
                     isValid = false; }
@@ -3408,6 +3413,8 @@
                     document.getElementById('emailGroup').classList.add('error');
                     isValid = false;
                 }
+                if (!msg) { document.getElementById('msgGroup').classList.add('error');
+                    isValid = false; }
                 if (!isValid) return;
 
                 const btn = document.getElementById('submitFormBtn');
@@ -3416,7 +3423,8 @@
                 const ok = await sendEmailToManager('Заявка на консультацию', {
                     'Имя': name,
                     'Телефон': phone,
-                    'Email': email
+                    'Email': email,
+                    'Запрос': msg
                 });
                 document.getElementById('formStatus').style.display = 'block';
                 document.getElementById('formStatus').style.color = 'var(--color-red)';
