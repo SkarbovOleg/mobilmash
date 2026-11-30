@@ -1658,6 +1658,8 @@
         .card-specs { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
         .card-specs li { font-size: 11.5px; color: var(--text-secondary); line-height: 1.35; border-bottom: 1px dashed var(--border-light); padding-bottom: 3px; }
         .card-specs li:last-child { border-bottom: none; }
+        .card-specs-more { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+        #catalogSection { background: rgba(255, 255, 255, 0.78); border-radius: 16px; padding-top: 8px; padding-bottom: 8px; }
         .qv-specs { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
         .qv-spec { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; border-bottom: 1px solid var(--border-light); padding-bottom: 6px; }
         .qv-spec span { color: var(--text-secondary); }
@@ -1735,8 +1737,7 @@
         #izgotModal .modal-content { max-width: 820px; border: 3px solid var(--color-red); }
         .blog-link { display: inline-block; margin-top: 10px; color: var(--color-red); font-weight: 600; font-size: 14px; }
         .calc-panel-close { position: absolute; top: 6px; right: 10px; background: none; border: none; font-size: 22px; line-height: 1; color: var(--text-muted); cursor: pointer; }
-        .mobik { position: relative; width: min(100%, 300px); margin: 0 auto 40px; }
-        .mobik-hero { width: 150px; margin: 18px 0 0; }
+        .mobik { position: relative; width: min(100%, 300px); margin: 0 auto 40px; }        .mobik-hero { width: 150px; margin: 18px 0 0; }
         .mobik-fixed { display: none; position: fixed; left: -66px; top: 160px; width: 440px; z-index: 60; margin: 0; pointer-events: none; }
         .mobik .mobik-body { display: block; width: 100%; height: auto; }
         .mobik .mobik-hand {
@@ -1842,8 +1843,8 @@
             <div class="hero">
                 <div class="hero-content">
                     <div class="badge" style="color:var(--color-red); margin-bottom:12px; font-weight:600; letter-spacing:1px;">С 1999 — надёжность в каждой детали</div>
-                    <h1 class="serif">Техника, <br>которой доверяют</h1>
-                    <p style="color:var(--color-red);">С нами вам доступны современные технологии машиностроения</p>
+                    <h1 class="serif" style="font-size:38px;">Буровые установки,<br>нефтепромысловое оборудование и запчасти</h1>
+                    <p style="color:var(--color-red);">«Техника, которой доверяют» — современные технологии машиностроения</p>
                     <a href="#" class="btn" data-nav="catalog">Смотреть каталог →</a>
                 </div>
 
@@ -1855,14 +1856,14 @@
                             <div class="slide-icon"><i class="fas fa-drafting-compass"></i></div>
                             <div class="slide-title">Проектирование по ТЗ и по образцу</div>
                             <div class="slide-desc">Проектирование по техническому заданию, в том числе реверс-инжиниринг. Разработаем документацию и 3D-модели.</div>
-                            <a href="#" class="slide-btn" onclick="showQuickView(202); return false;">Подробнее</a>
+                            <a href="#" class="slide-btn" onclick="showQuickView(202); return false;">Обсудить проектирование</a>
                         </div>
                         <div class="slide">
                             <span class="slide-tag">📋 В реестр Минпромторга</span>
                             <div class="slide-icon"><i class="fas fa-stamp"></i></div>
                             <div class="slide-title">Включение в реестр Минпромторга</div>
                             <div class="slide-desc">Помощь во внесении продукции по ПП №719 — от вашего изделия до записи в ГИСП. Разберём требования, подготовим документы, сопроводим экспертизу ТПП и рассмотрение заявки.</div>
-                            <a href="#" class="slide-btn" onclick="showQuickView(201); return false;">Подробнее</a>
+                            <a href="#" class="slide-btn" onclick="showQuickView(201); return false;">Подробнее о ПП №719</a>
                         </div>
                         <div class="slide slide-process">
                             <div class="sp-head">
@@ -1891,20 +1892,20 @@
                             <div class="slide-icon"><i class="fas fa-gears"></i></div>
                             <div class="slide-title">Изготовление узлов по КД</div>
                             <div class="slide-desc">Изготовление узлов и оборудования по конструкторской документации заказчика или по образцу.</div>
-                            <a href="#" class="slide-btn" onclick="showQuickView(203); return false;">Подробнее</a>
+                            <a href="#" class="slide-btn" onclick="showQuickView(203); return false;">Обсудить изготовление</a>
                         </div>
                         <div class="slide">
                             <span class="slide-tag">🔥 Литьё</span>
                             <div class="slide-icon"><i class="fas fa-fire"></i></div>
                             <div class="slide-title">Литьевые заготовки</div>
                             <div class="slide-desc">Изготовление литьевых заготовок из стали, чугуна, алюминия с последующей механической обработкой.</div>
-                            <a href="#" class="slide-btn" onclick="showQuickView(204); return false;">Подробнее</a>
+                            <a href="#" class="slide-btn" onclick="showQuickView(204); return false;">Узнать о литье</a>
                         </div>
                     </div>
 
                     <div class="slider-controls">
-                        <button id="sliderPrev"><i class="fas fa-chevron-left"></i></button>
-                        <button id="sliderNext"><i class="fas fa-chevron-right"></i></button>
+                        <button id="sliderPrev" aria-label="Предыдущий слайд"><i class="fas fa-chevron-left"></i></button>
+                        <button id="sliderNext" aria-label="Следующий слайд"><i class="fas fa-chevron-right"></i></button>
                     </div>
                     <div class="slider-dots" id="sliderDots"></div>
                 </div>
@@ -2017,7 +2018,7 @@
                     <div class="catalog-controls">
                         <div class="search-wrapper">
                             <input type="text" id="searchInput" placeholder="🔍 Поиск по каталогу...">
-                            <button id="searchBtn"><i class="fas fa-search"></i></button>
+                            <button id="searchBtn" aria-label="Найти"><i class="fas fa-search"></i></button>
                         </div>
                     </div>
 
@@ -2074,12 +2075,6 @@
                             <p>Соответствие типа продукции</p>
                             <span class="cert-link">Открыть PDF</span>
                         </a>
-                        <a class="cert" href="certs/uslugi-inspekcii-remont.pdf" target="_blank" rel="noopener">
-                            <i class="fas fa-file-pdf"></i>
-                            <h4>Услуги инспекции и ремонта</h4>
-                            <p>Сертификат</p>
-                            <span class="cert-link">Открыть PDF</span>
-                        </a>
                         <a class="cert" href="certs/iso-9001-2028.pdf" target="_blank" rel="noopener">
                             <i class="fas fa-file-pdf"></i>
                             <h4>Сертификат ИСО 9001</h4>
@@ -2095,13 +2090,19 @@
                         <a class="cert" href="certs/sdelano-v-rossii.pdf" target="_blank" rel="noopener">
                             <i class="fas fa-file-pdf"></i>
                             <h4>«Сделано в России»</h4>
-                            <p>№ СС 004509</p>
+                            <p>№ СС 004509 · буровые установки, лебёдки, роторы, вертлюги</p>
                             <span class="cert-link">Открыть PDF</span>
                         </a>
                         <a class="cert" href="certs/sertifikat-sootvetstviya-2029.pdf" target="_blank" rel="noopener">
                             <i class="fas fa-file-pdf"></i>
                             <h4>Сертификат соответствия</h4>
                             <p>Действует до 2029 года</p>
+                            <span class="cert-link">Открыть PDF</span>
+                        </a>
+                        <a class="cert" href="certs/uslugi-inspekcii-remont.pdf" target="_blank" rel="noopener">
+                            <i class="fas fa-file-pdf"></i>
+                            <h4>Услуги инспекции и ремонта</h4>
+                            <p>Сертификат</p>
                             <span class="cert-link">Открыть PDF</span>
                         </a>
                     </div>
@@ -2160,7 +2161,7 @@
         <div class="container" id="contactSection">
             <div class="contact-form">
                 <h2>Нужна консультация?</h2>
-                <p class="subtitle">Закажите обратный звонок — мы поможем подобрать оборудование или услугу</p>
+                <p class="subtitle">Оставьте заявку — перезвоним или ответим на почту, как вам удобнее.</p>
                 <form id="feedbackForm" novalidate>
                     <div class="form-grid">
                         <div class="form-group" id="nameGroup">
@@ -2172,11 +2173,11 @@
                             <div class="error-message">Пожалуйста, введите ваш телефон</div>
                         </div>
                         <div class="form-group" id="emailGroup">
-                            <input type="email" id="userEmail" placeholder="Ваш email" required>
+                            <input type="email" id="userEmail" placeholder="Ваш email (необязательно)">
                             <div class="error-message">Введите корректный email</div>
                         </div>
                         <div class="form-group" id="msgGroup" style="flex: 0 0 100%;">
-                            <textarea id="userMsg" rows="4" placeholder="Ваш запрос" required></textarea>
+                            <textarea id="userMsg" rows="4" placeholder="Ваш запрос (необязательно)"></textarea>
                             <div class="error-message">Пожалуйста, напишите ваш запрос</div>
                         </div>
                     </div>
@@ -2254,10 +2255,7 @@
                 return '<article class="vk-card">'
                     + '<a class="vk-cover" href="'+esc(p.url)+'" target="_blank" rel="noopener">'+cover+play+'<span class="vk-badge">VK</span></a>'
                     + '<div class="vk-body">'
-                    + '<div class="vk-meta"><span><i class="far fa-calendar"></i>'+esc(p.date)+'</span>'
-                    + '<span><i class="far fa-heart"></i>'+p.likes+'</span>'
-                    + '<span><i class="far fa-comment"></i>'+p.comments+'</span>'
-                    + '<span><i class="far fa-eye"></i>'+p.views+'</span></div>'
+                    + '<div class="vk-meta"><span><i class="far fa-calendar"></i>'+esc(p.date)+'</span></div>'
                     + '<p class="vk-text">'+text+'</p>'
                     + '<a class="vk-link" href="'+esc(p.url)+'" target="_blank" rel="noopener">Читать далее <i class="fas fa-arrow-right"></i></a>'
                     + '</div></article>';
@@ -2555,9 +2553,9 @@
 
         const defaultProducts = [
             { id: 108, name: "Ротор буровой Р-410", category: "нефтегаз", type: "Роторы", price: 0, imageData: "img/products/rotor-r410.webp", subtitle: "механический", specs: ["Диаметр проходного отверстия стола: 410 мм", "Максимальный крутящий момент: 8000 Н·м", "Статическая нагрузка на стол: 200 кН", "Максимальная частота вращения: 300 об/мин", "Привод ротора: механический", "Передаточное отношение: i = 95/16 = 5,94", "Габаритные размеры: 1200 × 870 × 340 мм", "Масса: 800 кг"] },
-            { id: 109, name: "Ротор РУП 560", category: "нефтегаз", type: "Роторы", price: 0, imageData: "img/products/rotor-rup560.webp", subtitle: "механический", specs: ["Диаметр проходного отверстия стола: 560 мм", "Подводимая мощность: 150 кВт", "Максимальный крутящий момент: 20 кН·м", "Статическая нагрузка на стол: 1250 кН", "Максимальная частота вращения: 150 об/мин", "Передаточное отношение: i = 100/17 = 5,88", "Габаритные размеры: 1712 × 1064 × 420 мм", "Масса: 1995 кг"] },
-            { id: 110, name: "Ротор Р250 гидравлический привод", category: "нефтегаз", type: "Роторы", price: 0, imageData: "img/products/rotor-r250-hydraulic.webp", subtitle: "гидравлический", specs: ["Наибольшая нагрузка на стол: 800 кН (80 тс)", "Диаметр отверстия стола: 250 мм", "Номинальное давление гидросистемы: 20 МПа (200 кгс/см²)", "Номинальная подача рабочей жидкости: 269 л/мин", "Крутящий момент: 15,7 / 7,84 кН·м (1600 / 800 кгс)", "Частота вращения стола: 0,96 (60) / 1,9 (120) с⁻¹ (об/мин)", "Габаритные размеры: 1185 × 785 × 1042 мм", "Масса: 1280 кг"] },
-            { id: 111, name: "Ротор РУП 560", category: "нефтегаз", type: "Роторы", price: 0, imageData: "img/products/rotor-rup560-hydraulic.webp", subtitle: "гидравлический", specs: ["Диаметр проходного отверстия стола: 560 мм", "Подводимая мощность: 150 кВт", "Максимальный крутящий момент: 20 кН·м", "Статическая нагрузка на стол: 1250 кН", "Максимальная частота вращения: 150 об/мин", "Передаточное отношение: iг = 28,42", "Габаритные размеры: 1712 × 1064 × 420 мм", "Масса: 2100 кг"] },
+            { id: 109, name: "Ротор РУП 560 (механический)", category: "нефтегаз", type: "Роторы", price: 0, imageData: "img/products/rotor-rup560.webp", subtitle: "механический", specs: ["Диаметр проходного отверстия стола: 560 мм", "Подводимая мощность: 150 кВт", "Максимальный крутящий момент: 20 кН·м", "Статическая нагрузка на стол: 1250 кН", "Максимальная частота вращения: 150 об/мин", "Передаточное отношение: i = 100/17 = 5,88", "Габаритные размеры: 1712 × 1064 × 420 мм", "Масса: 1995 кг"] },
+            { id: 110, name: "Ротор Р250 гидравлический привод", category: "нефтегаз", type: "Роторы", price: 0, imageData: "img/products/rotor-r250-hydraulic.webp", subtitle: "гидравлический", specs: ["Наибольшая нагрузка на стол: 800 кН (80 тс)", "Диаметр отверстия стола: 250 мм", "Номинальное давление гидросистемы: 20 МПа (200 кгс/см²)", "Номинальная подача рабочей жидкости: 269 л/мин", "Крутящий момент: 15,7 / 7,84 кН·м (1600 / 800 кгс·м)", "Частота вращения стола: 0,96 (58) / 1,9 (115) с⁻¹ (об/мин)", "Габаритные размеры: 1185 × 785 × 1042 мм", "Масса: 1280 кг"] },
+            { id: 111, name: "Ротор РУП 560 (гидравлический)", category: "нефтегаз", type: "Роторы", price: 0, imageData: "img/products/rotor-rup560-hydraulic.webp", subtitle: "гидравлический", specs: ["Диаметр проходного отверстия стола: 560 мм", "Подводимая мощность: 150 кВт", "Максимальный крутящий момент: 20 кН·м", "Статическая нагрузка на стол: 1250 кН", "Максимальная частота вращения: 150 об/мин", "Передаточное отношение: iг = 28,42", "Габаритные размеры: 1712 × 1064 × 420 мм", "Масса: 2100 кг"] },
             { id: 112, name: "Ротор РУС-01", category: "нефтегаз", type: "Роторы", price: 0, imageData: "img/products/rotor-rus-01.webp", subtitle: "гидравлический", specs: ["Диаметр проходного отверстия: 410 мм", "Допустимая статическая нагрузка на стол ротора: 80 тс", "Тихий ход — крутящий момент: 1600 кг·м (15,7 кН·м)", "Тихий ход — число оборотов: 69 об/мин (1,15 с⁻¹)", "Тихий ход — передаточное число: i = 17,36", "Быстрый ход — крутящий момент: 1190 кг·м (11,7 кН·м)", "Быстрый ход — число оборотов: 93 об/мин (1,55 с⁻¹)", "Быстрый ход — передаточное число: i = 12,94", "Опоры стола: радиально-упорные шарикоподшипники 91681/500", "Привод ротора: гидравлический", "Тип гидромотора: 310.3.160.00.06 УХЛ1", "Количество гидромоторов: 2", "Габаритные размеры: 1500 × 800 × 600 мм", "Масса: 1510 кг"] },
             { id: 113, name: "Захват клиньевой пневматический АРБ100.35.00.000В", category: "нефтегаз", type: "Захваты", price: 0, imageData: "img/products/zahvat-arb100.webp", description: "Механизированный захват в роторе насосно-компрессорных, бурильных, утяжелённых и обсадных труб с дистанционным управлением, передача вращения бурильной колонне через зажим ведущей трубы.", specs: ["Грузоподъёмность: 1226 кН (125 тс)", "Момент силы статический: 20000 Н·м (2000 кгс·м)", "Условные диаметры захватываемых труб: 60, 73, 89, 102, 114, 127, 140, 146, 168, 178, 194, 219, 245, 273, 299, 324, 340 мм", "Условные размеры ведущих бурильных труб: 80×80, 112×112, 133×133, 140×140 мм", "Масса комплекта сменных частей: 2370 кг"] },
             { id: 114, name: "Захват клиньевой пневматический МБУ140.35.00.000В", category: "нефтегаз", type: "Захваты", price: 0, imageData: "img/products/zahvat-arb100.webp", description: "Механизированный захват в роторе насосно-компрессорных, бурильных, утяжелённых и обсадных труб с дистанционным управлением, передача вращения бурильной колонне через зажим ведущей трубы.", specs: ["Грузоподъёмность: 1226 кН (125 тс)", "Момент силы статический: 20000 Н·м (2000 кгс·м)", "Условные диаметры захватываемых труб: 60, 73, 89, 102, 114, 127, 140, 146, 168, 178, 194, 219, 245, 273, 299, 324, 340 мм", "Условные размеры ведущих бурильных труб: 80×80, 112×112, 133×133, 140×140 мм", "Масса комплекта сменных частей: 2370 кг"] },
@@ -2618,7 +2616,8 @@
         const defaultEvents = [
             { id: 6, title: "Металлообработка. Сварка — 2027", type: "Выставка", date: "16–19 марта 2027",
                 location: "Екатеринбург, МВЦ «Екатеринбург ЭКСПО»",
-                description: "Международная промышленная выставка. МобилМаш участвует — приглашаем на наш стенд! Вход по регистрации. 16 марта 11:00–18:00, 17–18 марта 10:00–18:00, 19 марта 10:00–15:00.",
+                description: "Международная промышленная выставка. МобилМаш участвует — приглашаем на наш стенд! Вход по регистрации.",
+                hours: "16 марта 11:00–18:00 · 17–18 марта 10:00–18:00 · 19 марта 10:00–15:00",
                 status: "upcoming" },
             { id: 7, title: "НМФ ЭКСПО — 2027", type: "Выставка", date: "12–15 октября 2027",
                 location: "Москва, Крокус Экспо",
@@ -2716,10 +2715,13 @@
             }
 
             if (currentSearch.trim()) {
-                const query = currentSearch.trim().toLowerCase();
+                const norm = s => String(s || '').toLowerCase()
+                    .replace(/[\s\-–—._]/g, '')
+                    .replace(/[a-z]/g, ch => ({ a: 'а', b: 'в', c: 'с', e: 'е', h: 'н', k: 'к', m: 'м', o: 'о', p: 'р', r: 'р', t: 'т', x: 'х', y: 'у' }[ch] || ch));
+                const query = norm(currentSearch);
                 filtered = filtered.filter(p =>
-                    p.name.toLowerCase().includes(query) ||
-                    p.type.toLowerCase().includes(query)
+                    norm(p.name).includes(query) ||
+                    norm(p.type).includes(query)
                 );
             }
 
@@ -2784,7 +2786,8 @@
                     ? '<ul class="card-features">' + prod.features.map(f => '<li>' + escapeHtml(f) + '</li>').join('') + '</ul>'
                     : '';
                 const specsHtml = (prod.specs && prod.specs.length)
-                    ? '<ul class="card-specs">' + prod.specs.map(s => { const p = s.split(':'); const val = p.slice(1).join(':').trim(); const cls = /механическ/i.test(val) ? ' class="spec-red"' : ''; return '<li>' + escapeHtml(p[0]) + ': <b' + cls + '>' + escapeHtml(val) + '</b></li>'; }).join('') + '</ul>'
+                    ? '<ul class="card-specs">' + prod.specs.slice(0, 4).map(s => { const p = s.split(':'); const val = p.slice(1).join(':').trim(); const cls = /механическ/i.test(val) ? ' class="spec-red"' : ''; return '<li>' + escapeHtml(p[0]) + ': <b' + cls + '>' + escapeHtml(val) + '</b></li>'; }).join('') + '</ul>'
+                      + (prod.specs.length > 4 ? '<div class="card-specs-more">Ещё ' + (prod.specs.length - 4) + ' — в быстром просмотре</div>' : '')
                     : '';
                 card.innerHTML = `
                         <button class="quick-view-btn" data-id="${prod.id}">${[202,203,205,206,207].includes(prod.id) ? 'Подробнее' : 'Быстрый просмотр'}</button>
@@ -3011,6 +3014,7 @@
         function showQuickView(productId) {
             const product = products.find(p => p.id === productId);
             if (!product) return;
+            window._qvProduct = product;
             const container = document.getElementById('quickViewContent');
             const imgSrc = product.imageData || 'https://placehold.co/400x300/e8e4dd/cc0000?text=' + encodeURIComponent(product.name);
             const mediaHtml = product.icon
@@ -3054,14 +3058,44 @@
                         ${reinigenBtnHtml}
                         ${kdBtnHtml}
                         ${izgotBtnHtml}
-                        <button class="btn" style="width:100%;" onclick="document.getElementById('quickViewModal').classList.remove('show'); document.getElementById('contactSection').scrollIntoView({behavior:'smooth'});">Связаться с нами</button>
+                        <button class="btn" style="width:100%;" onclick="requestQuote()">Запросить КП</button>
+                        <button class="btn btn-outline" style="width:100%; margin-top:10px;" onclick="copyProductLink()">Скопировать ссылку на изделие</button>
                     </div>
                 `;
             document.getElementById('quickViewModal').classList.add('show');
         }
 
-        function showReinigenPage() {
+        function requestQuote() {
+            const p = window._qvProduct;
             document.getElementById('quickViewModal').classList.remove('show');
+            if (p) {
+                const msg = document.getElementById('userMsg');
+                if (msg) msg.value = 'Интересует: ' + p.name + (p.subtitle ? ' (' + p.subtitle + ')' : '') + '. Прошу направить коммерческое предложение.';
+            }
+            document.getElementById('contactSection').scrollIntoView({ behavior: 'smooth' });
+        }
+        function copyProductLink() {
+            const p = window._qvProduct;
+            if (!p) return;
+            const url = location.origin + location.pathname + '#product-' + p.id;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url);
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = url;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                }
+                showToast('Ссылка скопирована');
+            } catch (e) {
+                showToast('Не удалось скопировать', true);
+            }
+        }
+
+        function showReinigenPage() {            document.getElementById('quickViewModal').classList.remove('show');
             document.getElementById('reinigenModal').classList.add('show');
         }
 
@@ -3119,6 +3153,7 @@
                         <div class="event-meta">
                             <span><i class="fas fa-map-marker-alt"></i> ${event.location || 'Не указано'}</span>
                             <span><i class="far fa-calendar-alt"></i> ${event.date}</span>
+                            ${event.hours ? '<span><i class="far fa-clock"></i> ' + event.hours + '</span>' : ''}
                         </div>
                     </div>
                 `).join('');
@@ -3358,6 +3393,12 @@
 
             initCatalogSidebar();
 
+            const hashMatch = location.hash.match(/^#product-(\d+)$/);
+            if (hashMatch) {
+                const pid = parseInt(hashMatch[1], 10);
+                if (!showDetailPage(pid)) showQuickView(pid);
+            }
+
             showCatalogTabs(currentFilter === 'товары');
 
 
@@ -3420,12 +3461,10 @@
                     document.getElementById('phoneGroup').classList.add('error');
                     isValid = false;
                 }
-                if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
                     document.getElementById('emailGroup').classList.add('error');
                     isValid = false;
                 }
-                if (!msg) { document.getElementById('msgGroup').classList.add('error');
-                    isValid = false; }
                 if (!isValid) return;
                 if (!document.getElementById('consentCheck').checked) {
                     const st = document.getElementById('formStatus');
@@ -3533,7 +3572,7 @@
             <div class="mm-ava"><i class="fas fa-robot"></i></div>
             <div>
                 <h4>Помощник МОБИЛМАШ</h4>
-                <p>Онлайн · ответим сразу</p>
+                <p>Бот-помощник · менеджер подключится при необходимости</p>
             </div>
             <button class="mm-close" id="mmChatClose" aria-label="Закрыть">&times;</button>
         </div>
