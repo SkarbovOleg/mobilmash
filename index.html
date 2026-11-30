@@ -1214,6 +1214,23 @@
             font-family: 'Cormorant Garamond', serif;
             margin-bottom: 8px;
         }
+        .consent-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 4px 0 16px;
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+        .consent-check input {
+            width: 18px;
+            height: 18px;
+            margin-top: 1px;
+            flex: 0 0 auto;
+            accent-color: var(--color-red);
+            cursor: pointer;
+        }
         .contact-form .subtitle {
             color: var(--text-muted);
             margin-bottom: 24px;
@@ -2127,6 +2144,10 @@
                             <div class="error-message">Пожалуйста, напишите ваш запрос</div>
                         </div>
                     </div>
+                    <label class="consent-check">
+                        <input type="checkbox" id="consentCheck">
+                        <span>Согласие на обработку персональных данных</span>
+                    </label>
                     <button type="submit" class="btn btn-submit" id="submitFormBtn"><i class="fas fa-paper-plane"></i> Отправить</button>
                     <p style="font-size:11.5px; color:var(--text-muted); margin-top:12px; line-height:1.45;">Нажимая на кнопку «Отправить», я даю согласие на обработку моих персональных данных и Условия политики конфиденциальности.</p>
                 </form>
@@ -3420,6 +3441,13 @@
                 if (!msg) { document.getElementById('msgGroup').classList.add('error');
                     isValid = false; }
                 if (!isValid) return;
+                if (!document.getElementById('consentCheck').checked) {
+                    const st = document.getElementById('formStatus');
+                    st.style.display = 'block';
+                    st.style.color = 'var(--color-red)';
+                    st.textContent = '⚠️ Подтвердите согласие на обработку персональных данных.';
+                    return;
+                }
 
                 const btn = document.getElementById('submitFormBtn');
                 btn.disabled = true;
