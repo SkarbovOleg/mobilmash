@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /bot/
+
+Host: www.mobilmash.pro
+Sitemap: http://www.mobilmash.pro/sitemap.xml
